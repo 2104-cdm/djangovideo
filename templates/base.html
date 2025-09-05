@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Online Sale{% endblock %}</title>
+    <link rel="stylesheet" href="{% static '/static/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+    <link rel="stylesheet" href="{% static 'css/categories.css' %}">
+    <link rel="stylesheet" href="{% static 'css/products.css' %}">
+    <link rel="stylesheet" href="{% static 'css/info.css' %}">
+    <link rel="stylesheet" href="{% static 'css/brands.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shipping.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/productos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/producto_unico.css' %}">
+    <link rel="stylesheet" href="{% static 'css/carrito.css' %}">
+    <link rel="stylesheet" href="{% static 'css/confirmar_compra.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    
+    <header>
+        {% include "shared/header.html" %}
+    </header>
+    <main class = 'main'>
+         {% block content %}
+    {% include "shared/hero.html" %}
+    {% include "shared/categories.html" with categorias=categorias %}
+    {% include "shared/featured_products.html" with productos=productos %}
+    {% include "shared/info_row.html" %}
+    {% include "shared/recent_products.html" with productos=productos %}
+    {% include "shared/brands.html" %}
+    {% include "shared/shipping_banner.html" %}
+    {% endblock %}
+    </main>
+   
+    <footer>
+        {% include "shared/footer.html" %}
+    </footer>
+</body>
+</html>

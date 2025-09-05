@@ -1,0 +1,40 @@
+<div class="recent-products">
+    <div class="recent-header">
+        <span class="recent-title">PRODUCTOS RECIENTES</span>
+        <div class="recent-arrows">
+            <button id="recent-prev">&lt;</button>
+            <button id="recent-next">&gt;</button>
+        </div>
+    </div>
+    <div class="products-row" id="recent-products-row">
+        {% for producto in productos %}
+        <div class="product-card">
+            <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}">
+            <div class="product-name">{{ producto.nombre }}</div>
+            <div class="product-actions">
+                <i class="fa fa-heart"></i>
+                <i class="fa fa-shopping-cart"></i>
+                <i class="fa fa-exchange-alt"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<script>
+let idx = 0;
+const cards = document.querySelectorAll('#recent-products-row .product-card');
+function showCards(start) {
+    cards.forEach((card, i) => {
+        card.style.display = (i >= start && i < start+4) ? 'block' : 'none';
+    });
+}
+document.getElementById('recent-prev').onclick = function() {
+    idx = Math.max(0, idx-1);
+    showCards(idx);
+};
+document.getElementById('recent-next').onclick = function() {
+    idx = Math.min(cards.length-4, idx+1);
+    showCards(idx);
+};
+showCards(idx);
+</script>

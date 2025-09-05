@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Carrito de Compras{% endblock %}
+{% block content %}
+<div class="carrito-container">
+    <table class="carrito-table">
+        <thead>
+            <tr>
+                <th>IMAGE</th>
+                <th>PRODUCT NAME</th>
+                <th>UNIT PRICE</th>
+                <th>QTY</th>
+                <th>SUBTOTAL</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>
+                    <img src="{{ item.producto.imagen }}" alt="{{ item.producto.nombre }}" width="200" class="carrito-img">
+                </td>
+                <td>{{ item.producto.nombre }}</td>
+                <td>${{ item.producto.precio }}</td>
+                <td>
+                    <input type="number" min="1" value="{{ item.cantidad }}" class="carrito-cantidad-input" data-pk="{{ item.producto.pk }}">
+                </td>
+                <td>${{ item.subtotal }}</td>
+                <td>
+                    <a href="{% url 'eliminar_carrito' item.producto.pk %}">x</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="carrito-total">
+        <strong>Total: ${{ total }}</strong>
+    </div>
+    <div class="carrito-descuento">
+        <input type="text" id="codigo-descuento-input" placeholder="Código de descuento">
+        <button id="aplicar-descuento-btn">Aplicar descuento</button>
+        <span id="descuento-msg"></span>
+    </div>
+    {% if descuento and codigo_aplicado %}
+        <div class="carrito-descuento-info">
+            <strong>Descuento aplicado ({{ codigo_aplicado }}): -${{ descuento|floatformat:2 }}</strong>
+        </div>
+    {% endif %}
+</div>
+<script>
+document.querySelectorAll('.carrito-cantidad-input').forEach(function(input) {
+    input.addEventListener('change', function() {
+        var pk = input.getAttribute('data-pk');
+        var cantidad = input.value;
+        fetch("{% url 'actualizar_carrito_ajax' %}", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": "{{ csrf_token }}",
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "pk=" + pk + "&cantidad=" + cantidad
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.ok) {
+                location.reload(); 
+            }
+        });
+    });
+});
+
+document.getElementById('aplicar-descuento-btn').onclick = function() {
+    var codigo = document.getElementById('codigo-descuento-input').value;
+    fetch("{% url 'aplicar_descuento_ajax' %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}",
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "codigo=" + codigo
+    })
+    .then(response => response.json())
+    .then(data => {
+        var msg = document.getElementById('descuento-msg');
+        if(data.ok) {
+            msg.textContent = "¡Descuento aplicado!";
+            location.reload();
+        } else {
+            msg.textContent = data.error || "Código no válido";
+        }
+    });
+};
+</script>
+{% endblock %}

@@ -1,0 +1,62 @@
+<div class="categories-row">
+    <div class="category-card">
+        <img src="/static/imagenes/download.jpg" alt="Categoría 01">
+        <div class="category-label">Habitacion</div>
+    </div>
+    <div class="category-card">
+        <img src="{{ productos.1.imagen }}" alt="{{ productos.1.nombre }}" alt="Categoría 02">
+        <div class="category-label">Mesa</div>
+    </div>
+    <div class="category-card">
+        <img src="{{ productos.0.imagen }}" alt="{{ productos.0.nombre }}" alt="Categoría 03">
+        <div class="category-label">Sala</div>
+    </div>
+</div>
+<div class="products-row">
+    {% for producto in productos|slice:":3" %}
+    <div class="product-card">
+        <a href="{% url 'producto_unico' producto.id %}">
+            <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" width="200">
+        </a>
+        <div class="product-name">{{ producto.nombre }}</div>
+        <div class="product-price">${{ producto.precio }}</div>
+        <div class="product-actions">
+            <i class="fa fa-heart"></i>
+            <button class="add-cart-btn" data-id="{{ producto.id }}" style="background:none;border:none;padding:0;">
+                <i class="fa fa-shopping-cart"></i>
+            </button>
+            <i class="fa fa-exchange-alt"></i>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+document.querySelectorAll('.add-cart-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const productoId = btn.getAttribute('data-id');
+        fetch("{% url 'agregar_al_carrito_ajax' %}", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": "{{ csrf_token }}",
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "producto_id=" + productoId
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.ok){ 
+                alert("Producto agregado al carrito");
+            }
+        });
+    });
+});
+</script>
+
+<div class="brands-row">
+    <div class="brand-card"><img src="{{ productos.5.imagen }}" alt="{{ productos.5.nombre }}" width = '75' ></div>
+    <div class="brand-card"><img src="{{ productos.6.imagen }}" alt="{{ productos.6.nombre }}" width = '75' ></div>
+    <div class="brand-card"><img src="{{ productos.7.imagen }}" alt="{{ productos.7.nombre }}" width = '75' ></div>
+    <div class="brand-card"><img src="{{ productos.8.imagen }}" alt="{{ productos.8.nombre }}" width = '75' ></div>
+</div>

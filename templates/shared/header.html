@@ -1,0 +1,36 @@
+<div class="top-bar">
+        <div class="left">
+            <span><i class="fa fa-user"></i> Mi cuenta</span>
+            <span><i class="fa fa-heart"></i> Lista de deseos</span>
+        </div>
+        <div class="right">
+            <span><i class="fa fa-shopping-cart"></i> Carro de la compra</span>
+            <span><i class="fa fa-arrow-right"></i> Verificar</span>
+        </div>
+    </div>
+    <div class="main-header">
+        <div class="logo-section">
+            <div class="logo-circle">
+                <i class="fa fa-shopping-cart"></i>
+            </div>
+            <div>
+                <h1>Online <span class="sale">Sale</span></h1>
+                <p>creative ecommerce design</p>
+            </div>
+        </div>
+        <form action="{% url 'buscar_productos' %}" method="get" class="search-section">
+            <input type="text" name="q" placeholder="Buscar productos..." required>
+            <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+    </div>
+
+<nav class="main-menu">
+    <ul>
+        <li><a href="{% url 'home' %}">HOGAR</a></li>
+        <li><a href="{% url 'productos' %}">PRODUCTOS</a></li>
+        <li><a href="{% url 'producto_unico' 1 %}">PRODUCTO ÚNICO</a></li>
+        <li><a href="{% url 'carrito' %}">CARRO DE LA COMPRA</a></li>
+        <li><a href="{% url 'confirmar_compra' %}">CONFIRMAR COMPRA</a></li>
+
+    </ul>
+</nav>

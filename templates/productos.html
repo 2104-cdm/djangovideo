@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Todos los Productos{% endblock %}
+{% block content %}
+{% if mensaje %}
+    <div class="alert alert-warning" style="color:#8cc63f; font-weight:bold; margin-bottom:18px;">
+        {{ mensaje }}
+    </div>
+{% endif %}
+{% if query %}
+    <div style="margin-bottom:12px;">Resultados para: <strong>{{ query }}</strong></div>
+{% endif %}
+<div class="productos-list">
+    {% for producto in productos %}
+    <div class="producto-card">
+        <a href="{% url 'producto_unico' producto.pk %}">
+            <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" width="200">
+
+        </a>
+        <div class="producto-info">
+            <div class="producto-nombre">{{ producto.nombre }}</div>
+            <div class="producto-precio">${{ producto.precio }}</div>
+            <button class="agregar-carrito-btn" data-pk="{{ producto.pk }}">Agregar al carrito</button>
+            <input type="number" min="1" value="1" class="cantidad-input">
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.agregar-carrito-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var pk = btn.getAttribute('data-pk');
+            var cantidad = btn.parentElement.querySelector('.cantidad-input').value || 1;
+            fetch("{% url 'agregar_carrito_ajax' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "pk=" + pk + "&cantidad=" + cantidad
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.ok) {
+                    
+                    document.querySelector('.cart-info').textContent = Object.values(data.carrito).reduce((a,b)=>a+b,0) + " artículo(s)";
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

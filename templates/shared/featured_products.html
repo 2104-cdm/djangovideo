@@ -1,0 +1,48 @@
+<div class="featured-products">
+    <div class="featured-header">
+        <span class="featured-title">PRESENTADO</span>
+        <div class="featured-arrows">
+            <button id="featured-prev">&lt;</button>
+            <button id="featured-next">&gt;</button>
+        </div>
+    </div>
+    <div class="products-row" id="featured-products-row">
+        {% for producto in productos %}
+        <div class="product-card">
+            <a href="{% url 'producto_unico' producto.id %}">
+                <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" >
+            </a>
+            <div class="product-name">
+                <a href="{% url 'producto_unico' producto.id %}" style="color:inherit;text-decoration:none;">
+                    {{ producto.nombre }}
+                </a>
+            </div>
+            <div class="product-actions">
+                <i class="fa fa-heart"></i>
+                <i class="fa fa-shopping-cart"></i>
+                <i class="fa fa-exchange-alt"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let idx = 0;
+    const cards = document.querySelectorAll('#featured-products-row .product-card');
+    function showCards(start) {
+        cards.forEach((card, i) => {
+            card.style.display = (i >= start && i < start+4) ? 'block' : 'none';
+        });
+    }
+    document.getElementById('featured-prev').onclick = function() {
+        idx = Math.max(0, idx-1);
+        showCards(idx);
+    };
+    document.getElementById('featured-next').onclick = function() {
+        idx = Math.min(cards.length-4, idx+1);
+        showCards(idx);
+    };
+    showCards(idx);
+});
+</script>

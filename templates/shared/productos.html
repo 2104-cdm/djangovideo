@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Todos los Productos{% endblock %}
+{% block content %}
+<div class="productos-page">
+    <h2 class="productos-title">Todos los Productos</h2>
+    <div class="productos-list">
+        {% for i in "12345678" %}
+        <div class="producto-card">
+            <img src="/static/imagenes/download.jpg" alt="Producto {{ forloop.counter }}">
+            <div class="producto-info">
+                <div class="producto-nombre">Producto {{ forloop.counter }}</div>
+                <div class="producto-precio">$99.99</div>
+                <button class="agregar-carrito">
+                    <i class="fa fa-shopping-cart"></i> Agregar al carrito
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Confirmar Compra{% endblock %}
+{% block content %}
+<div class="confirmar-compra-container">
+    <h2 class="confirmar-title"><i class="fa fa-arrow-right"></i> Confirmar Compra</h2>
+    <div class="confirmar-resumen">
+        <h3>Resumen de tu pedido</h3>
+        <table class="confirmar-table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unitario</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.producto.nombre }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>${{ item.producto.precio }}</td>
+                    <td>${{ item.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="confirmar-total">
+            <span>Total a pagar:</span>
+            <strong>${{ total }}</strong>
+        </div>
+    </div>
+    <form class="confirmar-form" method="post">
+        {% csrf_token %}
+        <h3>Datos de envío</h3>
+        <input type="text" name="cliente" placeholder="Nombre completo" required>
+        <input type="text" name="direccion" placeholder="Dirección" required>
+        <input type="text" name="ciudad" placeholder="Ciudad" required>
+        <input type="text" name="telefono" placeholder="Teléfono" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <button type="submit" class="confirmar-btn">Confirmar y Pagar</button>
+    </form>
+</div>
+{% endblock %}

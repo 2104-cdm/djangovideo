@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Producto Único{% endblock %}
+{% block content %}
+<div class="producto-unico-container">
+    <div class="producto-unico-main">
+        <div class="producto-unico-img">
+            <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" width="200">
+        </div>
+        <div class="producto-unico-info">
+            <h2>{{ producto.nombre }}</h2>
+            <div class="producto-unico-precio">${{ producto.precio }}</div>
+            <p>{{ producto.descripcion }}</p>
+            <button id="agregar-carrito-btn" data-pk="{{ producto.pk }}">
+                <i class="fa fa-shopping-cart"></i> Add to Cart
+            </button>
+            <input type="number" min="1" value="1" id="cantidad-input">
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var btn = document.getElementById('agregar-carrito-btn');
+    var cantidadInput = document.getElementById('cantidad-input');
+    btn.addEventListener('click', function() {
+        var pk = btn.getAttribute('data-pk');
+        var cantidad = cantidadInput ? cantidadInput.value : 1;
+        fetch("{% url 'agregar_carrito_ajax' %}", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": "{{ csrf_token }}",
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "pk=" + pk + "&cantidad=" + cantidad
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.ok) {
+                alert("Producto agregado al carrito");
+                
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
